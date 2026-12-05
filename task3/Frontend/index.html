@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conference Room Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🏢 RoomBook</div>
+
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#roomForm">Add Room</a>
+        <a href="#roomList">All Rooms</a>
+    </nav>
+</header>
+
+<section class="hero" id="dashboard">
+    <div>
+        <p class="tag">SMART ROOM MANAGEMENT SYSTEM</p>
+
+        <h1>Conference Room<br>
+            <span>Management</span>
+        </h1>
+
+        <p>
+            Manage meeting spaces, seating capacity,
+            equipment and room availability easily.
+        </p>
+
+        <a href="#roomForm" class="hero-btn">Add New Room</a>
+    </div>
+
+    <div class="hero-icon">🏢</div>
+</section>
+
+<main>
+
+    <!-- DASHBOARD -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Rooms</p>
+            <h2 id="totalRooms">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Capacity</p>
+            <h2 id="totalCapacity">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Available Rooms</p>
+            <h2 id="availableRooms">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Booked Rooms</p>
+            <h2 id="bookedRooms">0</h2>
+        </div>
+
+    </section>
+
+    <!-- ROOM FORM -->
+
+    <section class="form-section" id="roomForm">
+
+        <div class="section-heading">
+            <p class="tag">ROOM DETAILS</p>
+            <h2 id="formTitle">Add Conference Room</h2>
+        </div>
+
+        <form id="conferenceForm">
+
+            <input type="hidden" id="roomId">
+
+            <div class="form-grid">
+
+                <div class="input-group">
+                    <label>Room Name</label>
+                    <input type="text" id="roomName"
+                        placeholder="Enter room name" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Room Number</label>
+                    <input type="text" id="roomNumber"
+                        placeholder="Enter room number" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Building Name</label>
+                    <input type="text" id="buildingName"
+                        placeholder="Enter building name" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Floor Number</label>
+                    <input type="number" id="floorNumber"
+                        min="0" placeholder="Enter floor number" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Seating Capacity</label>
+                    <input type="number" id="seatingCapacity"
+                        min="1" placeholder="Enter capacity" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Equipment Available</label>
+                    <input type="text" id="equipmentAvailable"
+                        placeholder="Projector, WiFi, AC" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Hourly Charge (₹)</label>
+                    <input type="number" id="hourlyCharge"
+                        min="0" step="0.01"
+                        placeholder="Enter hourly charge" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Room Status</label>
+                    <select id="roomStatus" required>
+                        <option value="">Select Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Booked">Booked</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" id="submitBtn">
+                    Add Room
+                </button>
+
+                <button type="button" class="cancel-btn"
+                    id="cancelBtn" onclick="resetForm()">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- SEARCH -->
+
+    <section class="search-section">
+
+        <div>
+            <p class="tag">ROOM MANAGEMENT</p>
+            <h2>Conference Rooms</h2>
+        </div>
+
+        <div class="search-box">
+
+            <input type="number" id="searchId"
+                placeholder="Search by Room ID">
+
+            <button onclick="searchRoom()">Search</button>
+
+            <button class="refresh-btn" onclick="getRooms()">
+                Refresh
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ROOM TABLE -->
+
+    <section class="table-section" id="roomList">
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Room ID</th>
+                        <th>Room Name</th>
+                        <th>Room Number</th>
+                        <th>Building</th>
+                        <th>Floor</th>
+                        <th>Capacity</th>
+                        <th>Equipment</th>
+                        <th>Hourly Charge</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="roomTable">
+                    <tr>
+                        <td colspan="10">Loading rooms...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>🏢 RoomBook | Conference Room Management System</p>
+    <p>Developed using HTML, CSS, JavaScript & Spring Boot</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
